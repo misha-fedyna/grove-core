@@ -1,11 +1,13 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 
 import { AuthGuard } from 'common/auth/auth.guard';
+import { ApplicationErrorFilter } from 'common/filters';
 import configuration from 'config/configuration';
 import { PrismaModule } from 'database/prisma.module';
 import { ProfileModule } from 'modules/profile/profile.module';
+import { RatesModule } from 'modules/rates/rates.module';
 
 @Module({
 	imports: [
@@ -15,7 +17,11 @@ import { ProfileModule } from 'modules/profile/profile.module';
 		}),
 		PrismaModule,
 		ProfileModule,
+		RatesModule,
 	],
-	providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
+	providers: [
+		{ provide: APP_GUARD, useClass: AuthGuard },
+		{ provide: APP_FILTER, useClass: ApplicationErrorFilter },
+	],
 })
 export class AppModule {}
