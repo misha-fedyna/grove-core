@@ -36,14 +36,22 @@ export class AuthGuard implements CanActivate {
 		}
 
 		try {
-			const { payload } = await jwtVerify<{ email?: string }>(token, this.jwks, {
+			const { payload } = await jwtVerify<{
+				email?: string;
+				user_metadata?: { first_name?: string; last_name?: string };
+			}>(token, this.jwks, {
 				issuer: this.issuer,
 				audience: 'authenticated',
 			});
 			if (!payload.sub) {
 				throw new UnauthorizedException();
 			}
-			request.user = { id: payload.sub, email: payload.email };
+			request.user = {
+				id: payload.sub,
+				email: payload.email,
+				firstName: payload.user_metadata?.first_name,
+				lastName: payload.user_metadata?.last_name,
+			};
 			return true;
 		} catch {
 			throw new UnauthorizedException();
