@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
 
+import { AuthGuard } from 'common/auth/auth.guard';
 import configuration from 'config/configuration';
 import { PrismaModule } from 'database/prisma.module';
 
@@ -12,5 +14,6 @@ import { PrismaModule } from 'database/prisma.module';
 		}),
 		PrismaModule,
 	],
+	providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
 })
 export class AppModule {}
