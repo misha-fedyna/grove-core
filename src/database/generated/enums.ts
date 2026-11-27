@@ -9,7 +9,10 @@
 * 🟢 You can import this file directly.
 */
 
+export const Currency = {
+  EUR: 'EUR',
+  USD: 'USD',
+  UAH: 'UAH'
+} as const
 
-
-// This file is empty because there are no enums in the schema.
-export {}
+export type Currency = (typeof Currency)[keyof typeof Currency]

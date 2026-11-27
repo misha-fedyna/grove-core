@@ -16,9 +16,9 @@ export class RatesController {
 
 	@Get('/current')
 	@Public()
-	@ApiResponse({ status: HttpStatus.OK, type: ExchangeRateResponse })
-	public async getCurrentRate(): Promise<ExchangeRateResponse> {
-		const rate = await this.ratesService.getCurrent();
-		return this.ratesFormatter.toExchangeRateResponse(rate);
+	@ApiResponse({ status: HttpStatus.OK, type: [ExchangeRateResponse] })
+	public async getCurrentRate(): Promise<ExchangeRateResponse[]> {
+		const rates = await this.ratesService.getCurrent();
+		return this.ratesFormatter.toExchangeRatesResponse(rates);
 	}
 }

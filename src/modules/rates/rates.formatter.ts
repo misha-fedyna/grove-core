@@ -12,4 +12,8 @@ export class RatesFormatter {
 			date: rate.date.toISOString().slice(0, 10),
 		};
 	}
+
+	public toExchangeRatesResponse(rates: ExchangeRate[]): ExchangeRateResponse[] {
+		return rates.map(rate => this.toExchangeRateResponse(rate));
+	}
 }
