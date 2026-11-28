@@ -8,7 +8,7 @@ import { ProfileRepository } from 'modules/profile/profile.repository';
 export class ProfileService {
 	constructor(private readonly profileRepository: ProfileRepository) {}
 
-	async getOrCreate(user: AuthUser): Promise<Profile> {
+	public async getOrCreate(user: AuthUser): Promise<Profile> {
 		const profile = await this.profileRepository.findById(user.id);
 		if (profile) {
 			return profile;

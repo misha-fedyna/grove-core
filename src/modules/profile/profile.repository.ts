@@ -8,12 +8,12 @@ import { Profile } from 'modules/profile/profile.model';
 export class ProfileRepository {
 	constructor(private readonly prisma: PrismaService) {}
 
-	async findById(id: string): Promise<Profile | null> {
+	public async findById(id: string): Promise<Profile | null> {
 		const record = await this.prisma.profile.findUnique({ where: { id } });
 		return record ? this.toModel(record) : null;
 	}
 
-	async create(id: string, firstName: string, lastName: string): Promise<Profile> {
+	public async create(id: string, firstName: string, lastName: string): Promise<Profile> {
 		const record = await this.prisma.profile.upsert({
 			where: { id },
 			create: { id, firstName, lastName },

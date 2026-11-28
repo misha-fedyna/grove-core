@@ -22,3 +22,8 @@ export * from './enums.js';
  * 
  */
 export type Profile = Prisma.ProfileModel
+/**
+ * Model Asset
+ * 
+ */
+export type Asset = Prisma.AssetModel
