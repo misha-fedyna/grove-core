@@ -94,7 +94,7 @@ export const ApiProperty = (
 			? [ValidateNested({ each: options.isArray }), ...(options.isArray ? [] : [IsObject()])]
 			: [],
 		options.pattern ? [Matches(options.pattern)] : [],
-		SwaggerApiProperty(options),
+		SwaggerApiProperty(options.enum ? ({ ...options, type: undefined } as ApiPropertyOptions) : options),
 	].flat();
 
 	if (options.max !== undefined) {
