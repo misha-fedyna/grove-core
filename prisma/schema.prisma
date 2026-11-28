@@ -14,12 +14,41 @@ enum Currency {
   UAH
 }
 
+enum AssetKind {
+  CARD
+  CASH
+  SAVINGS_ACCOUNT
+  TERM_DEPOSIT
+  BROKERAGE
+  BONDS
+  CRYPTO
+  APARTMENT
+  HOUSE
+  LAND
+}
+
 model Profile {
   id        String   @id @db.Uuid
   firstName String   @map("first_name")
   lastName  String   @map("last_name")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
+  assets    Asset[]
 
   @@map("profiles")
+}
+
+model Asset {
+  id        String    @id @default(uuid()) @db.Uuid
+  profileId String    @map("profile_id") @db.Uuid
+  profile   Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name      String
+  kind      AssetKind
+  currency  Currency
+  balance   BigInt
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  @@index([profileId])
+  @@map("assets")
 }

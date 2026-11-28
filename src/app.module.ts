@@ -6,6 +6,7 @@ import { AuthGuard } from 'common/auth/auth.guard';
 import { ApplicationErrorFilter } from 'common/filters';
 import configuration from 'config/configuration';
 import { PrismaModule } from 'database/prisma.module';
+import { AssetsModule } from 'modules/assets/assets.module';
 import { ProfileModule } from 'modules/profile/profile.module';
 import { RatesModule } from 'modules/rates/rates.module';
 
@@ -18,6 +19,7 @@ import { RatesModule } from 'modules/rates/rates.module';
 		PrismaModule,
 		ProfileModule,
 		RatesModule,
+		AssetsModule,
 	],
 	providers: [
 		{ provide: APP_GUARD, useClass: AuthGuard },

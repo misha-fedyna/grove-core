@@ -16,3 +16,19 @@ export const Currency = {
 } as const
 
 export type Currency = (typeof Currency)[keyof typeof Currency]
+
+
+export const AssetKind = {
+  CARD: 'CARD',
+  CASH: 'CASH',
+  SAVINGS_ACCOUNT: 'SAVINGS_ACCOUNT',
+  TERM_DEPOSIT: 'TERM_DEPOSIT',
+  BROKERAGE: 'BROKERAGE',
+  BONDS: 'BONDS',
+  CRYPTO: 'CRYPTO',
+  APARTMENT: 'APARTMENT',
+  HOUSE: 'HOUSE',
+  LAND: 'LAND'
+} as const
+
+export type AssetKind = (typeof AssetKind)[keyof typeof AssetKind]
