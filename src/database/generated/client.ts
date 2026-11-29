@@ -49,3 +49,8 @@ export type Profile = Prisma.ProfileModel
  * 
  */
 export type Asset = Prisma.AssetModel
+/**
+ * Model Debt
+ * 
+ */
+export type Debt = Prisma.DebtModel

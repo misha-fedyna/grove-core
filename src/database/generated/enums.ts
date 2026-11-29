@@ -32,3 +32,16 @@ export const AssetKind = {
 } as const
 
 export type AssetKind = (typeof AssetKind)[keyof typeof AssetKind]
+
+
+export const DebtKind = {
+  CREDIT_CARD: 'CREDIT_CARD',
+  INSTALLMENTS: 'INSTALLMENTS',
+  CONSUMER_LOAN: 'CONSUMER_LOAN',
+  CAR_LOAN: 'CAR_LOAN',
+  STUDENT_LOAN: 'STUDENT_LOAN',
+  MORTGAGE: 'MORTGAGE',
+  PERSONAL_LOAN: 'PERSONAL_LOAN'
+} as const
+
+export type DebtKind = (typeof DebtKind)[keyof typeof DebtKind]

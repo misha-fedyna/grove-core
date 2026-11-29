@@ -15,9 +15,7 @@ export class AssetsService {
 	) {}
 
 	public async getAll(user: AuthUser): Promise<Asset[]> {
-		const assets = this.assetsRepository.findAllByProfile(user.id);
-
-		return assets;
+		return this.assetsRepository.findAllByProfile(user.id);
 	}
 
 	public async create(user: AuthUser, request: CreateAssetRequest): Promise<Asset> {
@@ -28,6 +26,7 @@ export class AssetsService {
 
 	public async update(user: AuthUser, id: string, request: UpdateAssetRequest): Promise<Asset> {
 		const asset = await this.assetsRepository.findById(id, user.id);
+
 		if (!asset) {
 			throw new AssetNotFoundError();
 		}

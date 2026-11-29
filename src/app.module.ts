@@ -7,6 +7,7 @@ import { ApplicationErrorFilter } from 'common/filters';
 import configuration from 'config/configuration';
 import { PrismaModule } from 'database/prisma.module';
 import { AssetsModule } from 'modules/assets/assets.module';
+import { DebtsModule } from 'modules/debts/debts.module';
 import { ProfileModule } from 'modules/profile/profile.module';
 import { RatesModule } from 'modules/rates/rates.module';
 
@@ -20,6 +21,7 @@ import { RatesModule } from 'modules/rates/rates.module';
 		ProfileModule,
 		RatesModule,
 		AssetsModule,
+		DebtsModule,
 	],
 	providers: [
 		{ provide: APP_GUARD, useClass: AuthGuard },

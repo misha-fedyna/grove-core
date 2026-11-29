@@ -27,6 +27,16 @@ enum AssetKind {
   LAND
 }
 
+enum DebtKind {
+  CREDIT_CARD
+  INSTALLMENTS
+  CONSUMER_LOAN
+  CAR_LOAN
+  STUDENT_LOAN
+  MORTGAGE
+  PERSONAL_LOAN
+}
+
 model Profile {
   id        String   @id @db.Uuid
   firstName String   @map("first_name")
@@ -34,6 +44,7 @@ model Profile {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
   assets    Asset[]
+  debts     Debt[]
 
   @@map("profiles")
 }
@@ -51,4 +62,21 @@ model Asset {
 
   @@index([profileId])
   @@map("assets")
+}
+
+model Debt {
+  id             String   @id @default(uuid()) @db.Uuid
+  profileId      String   @map("profile_id") @db.Uuid
+  profile        Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name           String
+  kind           DebtKind
+  currency       Currency
+  balance        BigInt
+  interestRate   Int?     @map("interest_rate")
+  monthlyPayment BigInt?  @map("monthly_payment")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@index([profileId])
+  @@map("debts")
 }
