@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 
 import type { Profile as ProfileRecord } from 'database/generated/client';
 import { PrismaService } from 'database/prisma.service';
+import { UpdateProfileRequest } from 'modules/profile/interfaces/api_request';
 import { Profile } from 'modules/profile/profile.model';
 
 @Injectable()
@@ -19,6 +20,18 @@ export class ProfileRepository {
 			create: { id, firstName, lastName },
 			update: {},
 		});
+		return this.toModel(record);
+	}
+
+	public async update(id: string, data: UpdateProfileRequest): Promise<Profile> {
+		const record = await this.prisma.profile.update({
+			where: { id },
+			data: {
+				firstName: data.firstName,
+				lastName: data.lastName,
+			},
+		});
+
 		return this.toModel(record);
 	}
 

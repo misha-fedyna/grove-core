@@ -3,4 +3,5 @@ export const ERROR_MESSAGES: Record<string, string> = {
 	RateUnavailableError: 'Exchange rate is temporarily unavailable',
 	AssetNotFoundError: 'Asset not found',
 	DebtNotFoundError: 'Debt not found',
+	ProfileNotFoundError: 'Profile not found',
 };
