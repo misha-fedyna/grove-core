@@ -78,7 +78,7 @@ export class DebtsRepository {
 			record.currency,
 			Number(record.balance),
 			record.interestRate,
-			Number(record.monthlyPayment),
+			record.monthlyPayment === null ? null : Number(record.monthlyPayment),
 		);
 	}
 }
