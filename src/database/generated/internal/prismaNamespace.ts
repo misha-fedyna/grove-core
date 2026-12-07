@@ -399,7 +399,10 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Profile: 'Profile',
   Asset: 'Asset',
-  Debt: 'Debt'
+  Debt: 'Debt',
+  CashflowLine: 'CashflowLine',
+  CashflowRecord: 'CashflowRecord',
+  CashflowDebtPayment: 'CashflowDebtPayment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "profile" | "asset" | "debt"
+    modelProps: "profile" | "asset" | "debt" | "cashflowLine" | "cashflowRecord" | "cashflowDebtPayment"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -641,6 +644,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CashflowLine: {
+      payload: Prisma.$CashflowLinePayload<ExtArgs>
+      fields: Prisma.CashflowLineFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CashflowLineFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowLinePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CashflowLineFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowLinePayload>
+        }
+        findFirst: {
+          args: Prisma.CashflowLineFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowLinePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CashflowLineFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowLinePayload>
+        }
+        findMany: {
+          args: Prisma.CashflowLineFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowLinePayload>[]
+        }
+        create: {
+          args: Prisma.CashflowLineCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowLinePayload>
+        }
+        createMany: {
+          args: Prisma.CashflowLineCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CashflowLineCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowLinePayload>[]
+        }
+        delete: {
+          args: Prisma.CashflowLineDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowLinePayload>
+        }
+        update: {
+          args: Prisma.CashflowLineUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowLinePayload>
+        }
+        deleteMany: {
+          args: Prisma.CashflowLineDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CashflowLineUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CashflowLineUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowLinePayload>[]
+        }
+        upsert: {
+          args: Prisma.CashflowLineUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowLinePayload>
+        }
+        aggregate: {
+          args: Prisma.CashflowLineAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCashflowLine>
+        }
+        groupBy: {
+          args: Prisma.CashflowLineGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CashflowLineGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CashflowLineCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CashflowLineCountAggregateOutputType> | number
+        }
+      }
+    }
+    CashflowRecord: {
+      payload: Prisma.$CashflowRecordPayload<ExtArgs>
+      fields: Prisma.CashflowRecordFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CashflowRecordFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowRecordPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CashflowRecordFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowRecordPayload>
+        }
+        findFirst: {
+          args: Prisma.CashflowRecordFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowRecordPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CashflowRecordFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowRecordPayload>
+        }
+        findMany: {
+          args: Prisma.CashflowRecordFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowRecordPayload>[]
+        }
+        create: {
+          args: Prisma.CashflowRecordCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowRecordPayload>
+        }
+        createMany: {
+          args: Prisma.CashflowRecordCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CashflowRecordCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowRecordPayload>[]
+        }
+        delete: {
+          args: Prisma.CashflowRecordDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowRecordPayload>
+        }
+        update: {
+          args: Prisma.CashflowRecordUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowRecordPayload>
+        }
+        deleteMany: {
+          args: Prisma.CashflowRecordDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CashflowRecordUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CashflowRecordUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowRecordPayload>[]
+        }
+        upsert: {
+          args: Prisma.CashflowRecordUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowRecordPayload>
+        }
+        aggregate: {
+          args: Prisma.CashflowRecordAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCashflowRecord>
+        }
+        groupBy: {
+          args: Prisma.CashflowRecordGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CashflowRecordGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CashflowRecordCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CashflowRecordCountAggregateOutputType> | number
+        }
+      }
+    }
+    CashflowDebtPayment: {
+      payload: Prisma.$CashflowDebtPaymentPayload<ExtArgs>
+      fields: Prisma.CashflowDebtPaymentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CashflowDebtPaymentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowDebtPaymentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CashflowDebtPaymentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowDebtPaymentPayload>
+        }
+        findFirst: {
+          args: Prisma.CashflowDebtPaymentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowDebtPaymentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CashflowDebtPaymentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowDebtPaymentPayload>
+        }
+        findMany: {
+          args: Prisma.CashflowDebtPaymentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowDebtPaymentPayload>[]
+        }
+        create: {
+          args: Prisma.CashflowDebtPaymentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowDebtPaymentPayload>
+        }
+        createMany: {
+          args: Prisma.CashflowDebtPaymentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CashflowDebtPaymentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowDebtPaymentPayload>[]
+        }
+        delete: {
+          args: Prisma.CashflowDebtPaymentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowDebtPaymentPayload>
+        }
+        update: {
+          args: Prisma.CashflowDebtPaymentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowDebtPaymentPayload>
+        }
+        deleteMany: {
+          args: Prisma.CashflowDebtPaymentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CashflowDebtPaymentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CashflowDebtPaymentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowDebtPaymentPayload>[]
+        }
+        upsert: {
+          args: Prisma.CashflowDebtPaymentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CashflowDebtPaymentPayload>
+        }
+        aggregate: {
+          args: Prisma.CashflowDebtPaymentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCashflowDebtPayment>
+        }
+        groupBy: {
+          args: Prisma.CashflowDebtPaymentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CashflowDebtPaymentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CashflowDebtPaymentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CashflowDebtPaymentCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -719,6 +944,45 @@ export const DebtScalarFieldEnum = {
 } as const
 
 export type DebtScalarFieldEnum = (typeof DebtScalarFieldEnum)[keyof typeof DebtScalarFieldEnum]
+
+
+export const CashflowLineScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  type: 'type',
+  category: 'category',
+  name: 'name',
+  currency: 'currency',
+  month: 'month',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CashflowLineScalarFieldEnum = (typeof CashflowLineScalarFieldEnum)[keyof typeof CashflowLineScalarFieldEnum]
+
+
+export const CashflowRecordScalarFieldEnum = {
+  id: 'id',
+  lineId: 'lineId',
+  amount: 'amount',
+  date: 'date',
+  createdAt: 'createdAt'
+} as const
+
+export type CashflowRecordScalarFieldEnum = (typeof CashflowRecordScalarFieldEnum)[keyof typeof CashflowRecordScalarFieldEnum]
+
+
+export const CashflowDebtPaymentScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  month: 'month',
+  amount: 'amount',
+  debtsCount: 'debtsCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CashflowDebtPaymentScalarFieldEnum = (typeof CashflowDebtPaymentScalarFieldEnum)[keyof typeof CashflowDebtPaymentScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -846,6 +1110,34 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CashflowType'
+ */
+export type EnumCashflowTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CashflowType'>
+    
+
+
+/**
+ * Reference to a field of type 'CashflowType[]'
+ */
+export type ListEnumCashflowTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CashflowType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CashflowCategory'
+ */
+export type EnumCashflowCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CashflowCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'CashflowCategory[]'
+ */
+export type ListEnumCashflowCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CashflowCategory[]'>
     
 
 
@@ -1016,6 +1308,9 @@ export type GlobalOmitConfig = {
   profile?: Prisma.ProfileOmit
   asset?: Prisma.AssetOmit
   debt?: Prisma.DebtOmit
+  cashflowLine?: Prisma.CashflowLineOmit
+  cashflowRecord?: Prisma.CashflowRecordOmit
+  cashflowDebtPayment?: Prisma.CashflowDebtPaymentOmit
 }
 
 /* Types for Logging */

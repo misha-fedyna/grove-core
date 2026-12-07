@@ -53,7 +53,10 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Profile: 'Profile',
   Asset: 'Asset',
-  Debt: 'Debt'
+  Debt: 'Debt',
+  CashflowLine: 'CashflowLine',
+  CashflowRecord: 'CashflowRecord',
+  CashflowDebtPayment: 'CashflowDebtPayment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -111,6 +114,45 @@ export const DebtScalarFieldEnum = {
 } as const
 
 export type DebtScalarFieldEnum = (typeof DebtScalarFieldEnum)[keyof typeof DebtScalarFieldEnum]
+
+
+export const CashflowLineScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  type: 'type',
+  category: 'category',
+  name: 'name',
+  currency: 'currency',
+  month: 'month',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CashflowLineScalarFieldEnum = (typeof CashflowLineScalarFieldEnum)[keyof typeof CashflowLineScalarFieldEnum]
+
+
+export const CashflowRecordScalarFieldEnum = {
+  id: 'id',
+  lineId: 'lineId',
+  amount: 'amount',
+  date: 'date',
+  createdAt: 'createdAt'
+} as const
+
+export type CashflowRecordScalarFieldEnum = (typeof CashflowRecordScalarFieldEnum)[keyof typeof CashflowRecordScalarFieldEnum]
+
+
+export const CashflowDebtPaymentScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  month: 'month',
+  amount: 'amount',
+  debtsCount: 'debtsCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CashflowDebtPaymentScalarFieldEnum = (typeof CashflowDebtPaymentScalarFieldEnum)[keyof typeof CashflowDebtPaymentScalarFieldEnum]
 
 
 export const SortOrder = {

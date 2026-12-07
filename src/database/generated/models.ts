@@ -11,4 +11,7 @@
 export type * from './models/Profile.js'
 export type * from './models/Asset.js'
 export type * from './models/Debt.js'
+export type * from './models/CashflowLine.js'
+export type * from './models/CashflowRecord.js'
+export type * from './models/CashflowDebtPayment.js'
 export type * from './commonInputTypes.js'

@@ -32,3 +32,18 @@ export type Asset = Prisma.AssetModel
  * 
  */
 export type Debt = Prisma.DebtModel
+/**
+ * Model CashflowLine
+ * 
+ */
+export type CashflowLine = Prisma.CashflowLineModel
+/**
+ * Model CashflowRecord
+ * 
+ */
+export type CashflowRecord = Prisma.CashflowRecordModel
+/**
+ * Model CashflowDebtPayment
+ * 
+ */
+export type CashflowDebtPayment = Prisma.CashflowDebtPaymentModel

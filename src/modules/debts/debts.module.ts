@@ -10,5 +10,6 @@ import { ProfileModule } from 'modules/profile/profile.module';
 	imports: [ProfileModule],
 	controllers: [DebtsController],
 	providers: [DebtsService, DebtsRepository, DebtsFormatter],
+	exports: [DebtsService],
 })
 export class DebtsModule {}

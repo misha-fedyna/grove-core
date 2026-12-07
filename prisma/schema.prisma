@@ -37,14 +37,36 @@ enum DebtKind {
   PERSONAL_LOAN
 }
 
+enum CashflowType {
+  INCOME
+  EXPENSE
+}
+
+enum CashflowCategory {
+  SALARY
+  FREELANCE
+  RENTAL
+  OTHER_INCOME
+  HOUSING
+  FOOD
+  TRANSPORT
+  UTILITIES
+  HEALTH
+  SHOPPING
+  LEISURE
+  OTHER_EXPENSE
+}
+
 model Profile {
-  id        String   @id @db.Uuid
-  firstName String   @map("first_name")
-  lastName  String   @map("last_name")
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-  assets    Asset[]
-  debts     Debt[]
+  id            String                @id @db.Uuid
+  firstName     String                @map("first_name")
+  lastName      String                @map("last_name")
+  createdAt     DateTime              @default(now()) @map("created_at")
+  updatedAt     DateTime              @updatedAt @map("updated_at")
+  assets        Asset[]
+  debts         Debt[]
+  cashflowLines CashflowLine[]
+  debtPayments  CashflowDebtPayment[]
 
   @@map("profiles")
 }
@@ -79,4 +101,47 @@ model Debt {
 
   @@index([profileId])
   @@map("debts")
+}
+
+model CashflowLine {
+  id        String           @id @default(uuid()) @db.Uuid
+  profileId String           @map("profile_id") @db.Uuid
+  profile   Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  type      CashflowType
+  category  CashflowCategory
+  name      String
+  currency  Currency
+  month     DateTime         @db.Date
+  records   CashflowRecord[]
+  createdAt DateTime         @default(now()) @map("created_at")
+  updatedAt DateTime         @updatedAt @map("updated_at")
+
+  @@index([profileId, month])
+  @@map("cashflow_lines")
+}
+
+model CashflowRecord {
+  id        String       @id @default(uuid()) @db.Uuid
+  lineId    String       @map("line_id") @db.Uuid
+  line      CashflowLine @relation(fields: [lineId], references: [id], onDelete: Cascade)
+  amount    BigInt
+  date      DateTime     @db.Date
+  createdAt DateTime     @default(now()) @map("created_at")
+
+  @@index([lineId])
+  @@map("cashflow_records")
+}
+
+model CashflowDebtPayment {
+  id         String   @id @default(uuid()) @db.Uuid
+  profileId  String   @map("profile_id") @db.Uuid
+  profile    Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  month      DateTime @db.Date
+  amount     BigInt
+  debtsCount Int      @map("debts_count")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@unique([profileId, month])
+  @@map("cashflow_debt_payments")
 }

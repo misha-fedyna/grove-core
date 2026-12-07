@@ -236,6 +236,67 @@ export type BigIntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedBigIntNullableFilter<$PrismaModel>
 }
 
+export type EnumCashflowTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CashflowType | Prisma.EnumCashflowTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CashflowType[] | Prisma.ListEnumCashflowTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CashflowType[] | Prisma.ListEnumCashflowTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCashflowTypeFilter<$PrismaModel> | $Enums.CashflowType
+}
+
+export type EnumCashflowCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.CashflowCategory | Prisma.EnumCashflowCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.CashflowCategory[] | Prisma.ListEnumCashflowCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CashflowCategory[] | Prisma.ListEnumCashflowCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCashflowCategoryFilter<$PrismaModel> | $Enums.CashflowCategory
+}
+
+export type EnumCashflowTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CashflowType | Prisma.EnumCashflowTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CashflowType[] | Prisma.ListEnumCashflowTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CashflowType[] | Prisma.ListEnumCashflowTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCashflowTypeWithAggregatesFilter<$PrismaModel> | $Enums.CashflowType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCashflowTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCashflowTypeFilter<$PrismaModel>
+}
+
+export type EnumCashflowCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CashflowCategory | Prisma.EnumCashflowCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.CashflowCategory[] | Prisma.ListEnumCashflowCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CashflowCategory[] | Prisma.ListEnumCashflowCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCashflowCategoryWithAggregatesFilter<$PrismaModel> | $Enums.CashflowCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCashflowCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCashflowCategoryFilter<$PrismaModel>
+}
+
+export type IntFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntFilter<$PrismaModel> | number
+}
+
+export type IntWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntWithAggregatesFilter<$PrismaModel> | number
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedIntFilter<$PrismaModel>
+  _max?: Prisma.NestedIntFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -480,6 +541,56 @@ export type NestedBigIntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedBigIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedBigIntNullableFilter<$PrismaModel>
   _max?: Prisma.NestedBigIntNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumCashflowTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CashflowType | Prisma.EnumCashflowTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CashflowType[] | Prisma.ListEnumCashflowTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CashflowType[] | Prisma.ListEnumCashflowTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCashflowTypeFilter<$PrismaModel> | $Enums.CashflowType
+}
+
+export type NestedEnumCashflowCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.CashflowCategory | Prisma.EnumCashflowCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.CashflowCategory[] | Prisma.ListEnumCashflowCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CashflowCategory[] | Prisma.ListEnumCashflowCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCashflowCategoryFilter<$PrismaModel> | $Enums.CashflowCategory
+}
+
+export type NestedEnumCashflowTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CashflowType | Prisma.EnumCashflowTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CashflowType[] | Prisma.ListEnumCashflowTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CashflowType[] | Prisma.ListEnumCashflowTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCashflowTypeWithAggregatesFilter<$PrismaModel> | $Enums.CashflowType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCashflowTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCashflowTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumCashflowCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CashflowCategory | Prisma.EnumCashflowCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.CashflowCategory[] | Prisma.ListEnumCashflowCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CashflowCategory[] | Prisma.ListEnumCashflowCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCashflowCategoryWithAggregatesFilter<$PrismaModel> | $Enums.CashflowCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCashflowCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCashflowCategoryFilter<$PrismaModel>
+}
+
+export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntWithAggregatesFilter<$PrismaModel> | number
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedIntFilter<$PrismaModel>
+  _max?: Prisma.NestedIntFilter<$PrismaModel>
 }
 
 

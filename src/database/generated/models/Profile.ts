@@ -184,6 +184,8 @@ export type ProfileWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   assets?: Prisma.AssetListRelationFilter
   debts?: Prisma.DebtListRelationFilter
+  cashflowLines?: Prisma.CashflowLineListRelationFilter
+  debtPayments?: Prisma.CashflowDebtPaymentListRelationFilter
 }
 
 export type ProfileOrderByWithRelationInput = {
@@ -194,6 +196,8 @@ export type ProfileOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   assets?: Prisma.AssetOrderByRelationAggregateInput
   debts?: Prisma.DebtOrderByRelationAggregateInput
+  cashflowLines?: Prisma.CashflowLineOrderByRelationAggregateInput
+  debtPayments?: Prisma.CashflowDebtPaymentOrderByRelationAggregateInput
 }
 
 export type ProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -207,6 +211,8 @@ export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   assets?: Prisma.AssetListRelationFilter
   debts?: Prisma.DebtListRelationFilter
+  cashflowLines?: Prisma.CashflowLineListRelationFilter
+  debtPayments?: Prisma.CashflowDebtPaymentListRelationFilter
 }, "id">
 
 export type ProfileOrderByWithAggregationInput = {
@@ -239,6 +245,8 @@ export type ProfileCreateInput = {
   updatedAt?: Date | string
   assets?: Prisma.AssetCreateNestedManyWithoutProfileInput
   debts?: Prisma.DebtCreateNestedManyWithoutProfileInput
+  cashflowLines?: Prisma.CashflowLineCreateNestedManyWithoutProfileInput
+  debtPayments?: Prisma.CashflowDebtPaymentCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateInput = {
@@ -249,6 +257,8 @@ export type ProfileUncheckedCreateInput = {
   updatedAt?: Date | string
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProfileInput
   debts?: Prisma.DebtUncheckedCreateNestedManyWithoutProfileInput
+  cashflowLines?: Prisma.CashflowLineUncheckedCreateNestedManyWithoutProfileInput
+  debtPayments?: Prisma.CashflowDebtPaymentUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileUpdateInput = {
@@ -259,6 +269,8 @@ export type ProfileUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUpdateManyWithoutProfileNestedInput
   debts?: Prisma.DebtUpdateManyWithoutProfileNestedInput
+  cashflowLines?: Prisma.CashflowLineUpdateManyWithoutProfileNestedInput
+  debtPayments?: Prisma.CashflowDebtPaymentUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateInput = {
@@ -269,6 +281,8 @@ export type ProfileUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUncheckedUpdateManyWithoutProfileNestedInput
   debts?: Prisma.DebtUncheckedUpdateManyWithoutProfileNestedInput
+  cashflowLines?: Prisma.CashflowLineUncheckedUpdateManyWithoutProfileNestedInput
+  debtPayments?: Prisma.CashflowDebtPaymentUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileCreateManyInput = {
@@ -360,6 +374,34 @@ export type ProfileUpdateOneRequiredWithoutDebtsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutDebtsInput, Prisma.ProfileUpdateWithoutDebtsInput>, Prisma.ProfileUncheckedUpdateWithoutDebtsInput>
 }
 
+export type ProfileCreateNestedOneWithoutCashflowLinesInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutCashflowLinesInput, Prisma.ProfileUncheckedCreateWithoutCashflowLinesInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutCashflowLinesInput
+  connect?: Prisma.ProfileWhereUniqueInput
+}
+
+export type ProfileUpdateOneRequiredWithoutCashflowLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutCashflowLinesInput, Prisma.ProfileUncheckedCreateWithoutCashflowLinesInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutCashflowLinesInput
+  upsert?: Prisma.ProfileUpsertWithoutCashflowLinesInput
+  connect?: Prisma.ProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutCashflowLinesInput, Prisma.ProfileUpdateWithoutCashflowLinesInput>, Prisma.ProfileUncheckedUpdateWithoutCashflowLinesInput>
+}
+
+export type ProfileCreateNestedOneWithoutDebtPaymentsInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutDebtPaymentsInput, Prisma.ProfileUncheckedCreateWithoutDebtPaymentsInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutDebtPaymentsInput
+  connect?: Prisma.ProfileWhereUniqueInput
+}
+
+export type ProfileUpdateOneRequiredWithoutDebtPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutDebtPaymentsInput, Prisma.ProfileUncheckedCreateWithoutDebtPaymentsInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutDebtPaymentsInput
+  upsert?: Prisma.ProfileUpsertWithoutDebtPaymentsInput
+  connect?: Prisma.ProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutDebtPaymentsInput, Prisma.ProfileUpdateWithoutDebtPaymentsInput>, Prisma.ProfileUncheckedUpdateWithoutDebtPaymentsInput>
+}
+
 export type ProfileCreateWithoutAssetsInput = {
   id: string
   firstName: string
@@ -367,6 +409,8 @@ export type ProfileCreateWithoutAssetsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   debts?: Prisma.DebtCreateNestedManyWithoutProfileInput
+  cashflowLines?: Prisma.CashflowLineCreateNestedManyWithoutProfileInput
+  debtPayments?: Prisma.CashflowDebtPaymentCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutAssetsInput = {
@@ -376,6 +420,8 @@ export type ProfileUncheckedCreateWithoutAssetsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   debts?: Prisma.DebtUncheckedCreateNestedManyWithoutProfileInput
+  cashflowLines?: Prisma.CashflowLineUncheckedCreateNestedManyWithoutProfileInput
+  debtPayments?: Prisma.CashflowDebtPaymentUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutAssetsInput = {
@@ -401,6 +447,8 @@ export type ProfileUpdateWithoutAssetsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   debts?: Prisma.DebtUpdateManyWithoutProfileNestedInput
+  cashflowLines?: Prisma.CashflowLineUpdateManyWithoutProfileNestedInput
+  debtPayments?: Prisma.CashflowDebtPaymentUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutAssetsInput = {
@@ -410,6 +458,8 @@ export type ProfileUncheckedUpdateWithoutAssetsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   debts?: Prisma.DebtUncheckedUpdateManyWithoutProfileNestedInput
+  cashflowLines?: Prisma.CashflowLineUncheckedUpdateManyWithoutProfileNestedInput
+  debtPayments?: Prisma.CashflowDebtPaymentUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileCreateWithoutDebtsInput = {
@@ -419,6 +469,8 @@ export type ProfileCreateWithoutDebtsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assets?: Prisma.AssetCreateNestedManyWithoutProfileInput
+  cashflowLines?: Prisma.CashflowLineCreateNestedManyWithoutProfileInput
+  debtPayments?: Prisma.CashflowDebtPaymentCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutDebtsInput = {
@@ -428,6 +480,8 @@ export type ProfileUncheckedCreateWithoutDebtsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProfileInput
+  cashflowLines?: Prisma.CashflowLineUncheckedCreateNestedManyWithoutProfileInput
+  debtPayments?: Prisma.CashflowDebtPaymentUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutDebtsInput = {
@@ -453,6 +507,8 @@ export type ProfileUpdateWithoutDebtsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUpdateManyWithoutProfileNestedInput
+  cashflowLines?: Prisma.CashflowLineUpdateManyWithoutProfileNestedInput
+  debtPayments?: Prisma.CashflowDebtPaymentUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutDebtsInput = {
@@ -462,6 +518,128 @@ export type ProfileUncheckedUpdateWithoutDebtsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUncheckedUpdateManyWithoutProfileNestedInput
+  cashflowLines?: Prisma.CashflowLineUncheckedUpdateManyWithoutProfileNestedInput
+  debtPayments?: Prisma.CashflowDebtPaymentUncheckedUpdateManyWithoutProfileNestedInput
+}
+
+export type ProfileCreateWithoutCashflowLinesInput = {
+  id: string
+  firstName: string
+  lastName: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assets?: Prisma.AssetCreateNestedManyWithoutProfileInput
+  debts?: Prisma.DebtCreateNestedManyWithoutProfileInput
+  debtPayments?: Prisma.CashflowDebtPaymentCreateNestedManyWithoutProfileInput
+}
+
+export type ProfileUncheckedCreateWithoutCashflowLinesInput = {
+  id: string
+  firstName: string
+  lastName: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProfileInput
+  debts?: Prisma.DebtUncheckedCreateNestedManyWithoutProfileInput
+  debtPayments?: Prisma.CashflowDebtPaymentUncheckedCreateNestedManyWithoutProfileInput
+}
+
+export type ProfileCreateOrConnectWithoutCashflowLinesInput = {
+  where: Prisma.ProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutCashflowLinesInput, Prisma.ProfileUncheckedCreateWithoutCashflowLinesInput>
+}
+
+export type ProfileUpsertWithoutCashflowLinesInput = {
+  update: Prisma.XOR<Prisma.ProfileUpdateWithoutCashflowLinesInput, Prisma.ProfileUncheckedUpdateWithoutCashflowLinesInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutCashflowLinesInput, Prisma.ProfileUncheckedCreateWithoutCashflowLinesInput>
+  where?: Prisma.ProfileWhereInput
+}
+
+export type ProfileUpdateToOneWithWhereWithoutCashflowLinesInput = {
+  where?: Prisma.ProfileWhereInput
+  data: Prisma.XOR<Prisma.ProfileUpdateWithoutCashflowLinesInput, Prisma.ProfileUncheckedUpdateWithoutCashflowLinesInput>
+}
+
+export type ProfileUpdateWithoutCashflowLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assets?: Prisma.AssetUpdateManyWithoutProfileNestedInput
+  debts?: Prisma.DebtUpdateManyWithoutProfileNestedInput
+  debtPayments?: Prisma.CashflowDebtPaymentUpdateManyWithoutProfileNestedInput
+}
+
+export type ProfileUncheckedUpdateWithoutCashflowLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutProfileNestedInput
+  debts?: Prisma.DebtUncheckedUpdateManyWithoutProfileNestedInput
+  debtPayments?: Prisma.CashflowDebtPaymentUncheckedUpdateManyWithoutProfileNestedInput
+}
+
+export type ProfileCreateWithoutDebtPaymentsInput = {
+  id: string
+  firstName: string
+  lastName: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assets?: Prisma.AssetCreateNestedManyWithoutProfileInput
+  debts?: Prisma.DebtCreateNestedManyWithoutProfileInput
+  cashflowLines?: Prisma.CashflowLineCreateNestedManyWithoutProfileInput
+}
+
+export type ProfileUncheckedCreateWithoutDebtPaymentsInput = {
+  id: string
+  firstName: string
+  lastName: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProfileInput
+  debts?: Prisma.DebtUncheckedCreateNestedManyWithoutProfileInput
+  cashflowLines?: Prisma.CashflowLineUncheckedCreateNestedManyWithoutProfileInput
+}
+
+export type ProfileCreateOrConnectWithoutDebtPaymentsInput = {
+  where: Prisma.ProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutDebtPaymentsInput, Prisma.ProfileUncheckedCreateWithoutDebtPaymentsInput>
+}
+
+export type ProfileUpsertWithoutDebtPaymentsInput = {
+  update: Prisma.XOR<Prisma.ProfileUpdateWithoutDebtPaymentsInput, Prisma.ProfileUncheckedUpdateWithoutDebtPaymentsInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutDebtPaymentsInput, Prisma.ProfileUncheckedCreateWithoutDebtPaymentsInput>
+  where?: Prisma.ProfileWhereInput
+}
+
+export type ProfileUpdateToOneWithWhereWithoutDebtPaymentsInput = {
+  where?: Prisma.ProfileWhereInput
+  data: Prisma.XOR<Prisma.ProfileUpdateWithoutDebtPaymentsInput, Prisma.ProfileUncheckedUpdateWithoutDebtPaymentsInput>
+}
+
+export type ProfileUpdateWithoutDebtPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assets?: Prisma.AssetUpdateManyWithoutProfileNestedInput
+  debts?: Prisma.DebtUpdateManyWithoutProfileNestedInput
+  cashflowLines?: Prisma.CashflowLineUpdateManyWithoutProfileNestedInput
+}
+
+export type ProfileUncheckedUpdateWithoutDebtPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutProfileNestedInput
+  debts?: Prisma.DebtUncheckedUpdateManyWithoutProfileNestedInput
+  cashflowLines?: Prisma.CashflowLineUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 
@@ -472,11 +650,15 @@ export type ProfileUncheckedUpdateWithoutDebtsInput = {
 export type ProfileCountOutputType = {
   assets: number
   debts: number
+  cashflowLines: number
+  debtPayments: number
 }
 
 export type ProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assets?: boolean | ProfileCountOutputTypeCountAssetsArgs
   debts?: boolean | ProfileCountOutputTypeCountDebtsArgs
+  cashflowLines?: boolean | ProfileCountOutputTypeCountCashflowLinesArgs
+  debtPayments?: boolean | ProfileCountOutputTypeCountDebtPaymentsArgs
 }
 
 /**
@@ -503,6 +685,20 @@ export type ProfileCountOutputTypeCountDebtsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.DebtWhereInput
 }
 
+/**
+ * ProfileCountOutputType without action
+ */
+export type ProfileCountOutputTypeCountCashflowLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CashflowLineWhereInput
+}
+
+/**
+ * ProfileCountOutputType without action
+ */
+export type ProfileCountOutputTypeCountDebtPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CashflowDebtPaymentWhereInput
+}
+
 
 export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -512,6 +708,8 @@ export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   assets?: boolean | Prisma.Profile$assetsArgs<ExtArgs>
   debts?: boolean | Prisma.Profile$debtsArgs<ExtArgs>
+  cashflowLines?: boolean | Prisma.Profile$cashflowLinesArgs<ExtArgs>
+  debtPayments?: boolean | Prisma.Profile$debtPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.ProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["profile"]>
 
@@ -543,6 +741,8 @@ export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type ProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assets?: boolean | Prisma.Profile$assetsArgs<ExtArgs>
   debts?: boolean | Prisma.Profile$debtsArgs<ExtArgs>
+  cashflowLines?: boolean | Prisma.Profile$cashflowLinesArgs<ExtArgs>
+  debtPayments?: boolean | Prisma.Profile$debtPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.ProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -553,6 +753,8 @@ export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     assets: Prisma.$AssetPayload<ExtArgs>[]
     debts: Prisma.$DebtPayload<ExtArgs>[]
+    cashflowLines: Prisma.$CashflowLinePayload<ExtArgs>[]
+    debtPayments: Prisma.$CashflowDebtPaymentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -956,6 +1158,8 @@ export interface Prisma__ProfileClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   assets<T extends Prisma.Profile$assetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   debts<T extends Prisma.Profile$debtsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$debtsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DebtPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  cashflowLines<T extends Prisma.Profile$cashflowLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$cashflowLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CashflowLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  debtPayments<T extends Prisma.Profile$debtPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$debtPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CashflowDebtPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1428,6 +1632,54 @@ export type Profile$debtsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.DebtScalarFieldEnum | Prisma.DebtScalarFieldEnum[]
+}
+
+/**
+ * Profile.cashflowLines
+ */
+export type Profile$cashflowLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CashflowLine
+   */
+  select?: Prisma.CashflowLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CashflowLine
+   */
+  omit?: Prisma.CashflowLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CashflowLineInclude<ExtArgs> | null
+  where?: Prisma.CashflowLineWhereInput
+  orderBy?: Prisma.CashflowLineOrderByWithRelationInput | Prisma.CashflowLineOrderByWithRelationInput[]
+  cursor?: Prisma.CashflowLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CashflowLineScalarFieldEnum | Prisma.CashflowLineScalarFieldEnum[]
+}
+
+/**
+ * Profile.debtPayments
+ */
+export type Profile$debtPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CashflowDebtPayment
+   */
+  select?: Prisma.CashflowDebtPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CashflowDebtPayment
+   */
+  omit?: Prisma.CashflowDebtPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CashflowDebtPaymentInclude<ExtArgs> | null
+  where?: Prisma.CashflowDebtPaymentWhereInput
+  orderBy?: Prisma.CashflowDebtPaymentOrderByWithRelationInput | Prisma.CashflowDebtPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.CashflowDebtPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CashflowDebtPaymentScalarFieldEnum | Prisma.CashflowDebtPaymentScalarFieldEnum[]
 }
 
 /**
